@@ -56,8 +56,8 @@ def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(
     এটি স্বয়ংক্রিয়ভাবে বর্তমান লগইন থাকা অ্যাডমিনের তথ্য ডাটাবেজ থেকে খুঁজে বের করবে।
     """
     credentials_exception = HTTPException(
-        status_code=status.HTTP_01_UNAUTHORIZED,
-        detail=f"Could not validate credentials",
+        status_code=status.HTTP_401_UNAUTHORIZED,  # এখানে HTTP_401 হবে
+        detail="Could not validate credentials",
         headers={"WWW-Authenticate": "Bearer"},
     )
 
